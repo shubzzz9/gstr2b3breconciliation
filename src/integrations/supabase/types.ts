@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           metadata: Json | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           export_count?: number
           fingerprint: string
@@ -59,6 +60,7 @@ export type Database = {
           ip_address: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_fingerprint?: string | null
@@ -90,6 +92,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_expires_at?: string | null
           access_mode?: string
@@ -122,6 +125,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -140,7 +144,7 @@ export type Database = {
     }
     Functions: {
       admin_get_all_devices: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           export_count: number
           fingerprint: string
@@ -160,7 +164,7 @@ export type Database = {
         }
       }
       admin_get_all_export_logs: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           device_fingerprint: string | null
@@ -177,7 +181,7 @@ export type Database = {
         }
       }
       admin_get_all_profiles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           access_expires_at: string
           access_mode: string
